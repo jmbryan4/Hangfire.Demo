@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hangfire.Demo.App/Hangfire.Demo.App.csproj" />
+    <Project Path="src/Hangfire.Demo.Jobs/Hangfire.Demo.Jobs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hangfire.Demo.Tests/Hangfire.Demo.Tests.csproj" />
+  </Folder>
+</Solution>
