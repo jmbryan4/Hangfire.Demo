@@ -1,6 +1,6 @@
 # Hangfire.Demo
 
-A .NET 10 rewrite of the 2020 Hangfire scheduler demo. It uses Hangfire 1.8.25, Hangfire.PostgreSql 1.21.1 (no Pro packages), the official dashboard, Dapper for job side effects, and OpenTelemetry.
+A .NET 11 rewrite of the 2020 Hangfire scheduler demo. It uses Hangfire 1.8.25, Hangfire.PostgreSql 1.21.1 (no Pro packages), the official dashboard, Dapper for job side effects, and OpenTelemetry.
 
 The 2020 `netcoreapp3.1` snapshot is on the `legacy/netcoreapp3.1` branch.
 
