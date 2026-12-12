@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Hangfire.Demo.App": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5081",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

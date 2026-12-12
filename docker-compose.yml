@@ -1,27 +1,27 @@
-version: '3.7'
-
 services:
-  hangfire.demo:
-    container_name: 'hangfire.demo'
-    image: ${DOCKER_REGISTRY-}hangfiredemo
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: hangfire_demo
+      POSTGRES_USER: hangfire
+      POSTGRES_PASSWORD: hangfire-demo-only
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hangfire -d hangfire_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
     build:
       context: .
-      dockerfile: Hangfire.Demo/Dockerfile
-    depends_on:
-     - "postgres"
-    networks:
-      - backend
-
-  postgres:
-    container_name: 'postgres'
-    image: postgres
+      dockerfile: src/Hangfire.Demo.App/Dockerfile
     environment:
-      # change this for a "real" app
-      POSTGRES_PASSWORD: example
-      POSTGRES_DB: hangfire_demo
-    networks:
-      - backend
-
-networks:
-  backend:
-    driver: bridge
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Scheduler: Host=postgres;Port=5432;Database=hangfire_demo;Username=hangfire;Password=hangfire-demo-only
+    ports:
+      - "5081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
